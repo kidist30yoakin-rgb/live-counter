@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Date Counter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f9;
+            margin: 0;
+        }
+        .counter-container {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .timer {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-top: 15px;
+            font-variant-numeric: tabular-nums;
+        }
+
+<div style="margin-top: 20px;">
+    <a id="whatsapp-share" href="#" target="_blank" style="background-color: #25D366; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block;">
+        Share on WhatsApp
+    </a>
+</div>
+
+<script>
+    // Dynamically set the link to include your website URL and a custom text
+    const websiteURL = window.location.href; 
+    const shareText = encodeURIComponent("Check out our live event countdown here: " + websiteURL);
+    
+    document.getElementById("whatsapp-share").href = "https://wa.me/?text=" + shareText;
+</script>
+    </style>
+</head>
+<body>
+
+<div class="counter-container">
+    <h2>FoNSE Annual Conference 2026</h2>
+    <!-- Change the ID or text above to match your event -->
+    <div class="timer" id="live-counter">Loading counter...</div>
+</div>
+
+<script>
+    // 1. Set your target date here (Year, Month [0-indexed! 5 = June], Day, Hour, Minute)
+    // Note: January is 0, February is 1, ..., June is 5, etc.
+    const targetDate = new Date(2026, 5, 19, 9, 0, 0).getTime();
+
+    // 2. Update the count down every 1 second
+    const interval = setInterval(function() {
+
+        // Get today's date and time
+        const now = new Date().getTime();
+        
+        // Find the distance between now and the target date
+        const distance = targetDate - now;
+        
+        // Time calculations for days, hours, minutes and seconds
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        
+        // Output the result in the element with id="live-counter"
+        document.getElementById("live-counter").innerHTML = 
+            days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
+            
+        // If the count down is over, write some text 
+        if (distance < 0) {
+            clearInterval(interval);
+            document.getElementById("live-counter").innerHTML = "The Event Has Started!";
+        }
+    }, 1000);
+</script>
+
+</body>
+</html>
